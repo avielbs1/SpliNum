@@ -88,7 +88,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:24px 16px 40px
   <div>
    <button class="edit" id="editBtn" hidden>עריכת פרטים</button>
    <h1>בואו להדליק איתנו נרות</h1>
-   <p class="lead" id="note">סופגניות, לביבות, אור וחברים טובים. רק תגידו לנו מה בא לכם לאכול — ואנחנו דואגים לכל השאר.</p>
+   <p class="lead" id="note">אסאדו, פיצה, אור וחברים טובים. רק תגידו לנו מה בא לכם לאכול — ואנחנו דואגים לכל השאר.</p>
    <ul class="facts">
     <li><b>מתי</b><span id="fWhen">התאריך יעודכן בקרוב</span></li>
     <li><b>שעה</b><span id="fTime">נעדכן</span></li>
@@ -149,22 +149,13 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:24px 16px 40px
 <script>
 {
 const MENU=[
- {cat:"לביבות",items:[
-  {id:"latke",name:"לביבות תפוחי אדמה",d:"קלאסיות ופריכות, עם שמנת חמוצה"},
-  {id:"latke-sweet",name:"לביבות בטטה",d:"מתקתקות, עם יוגורט ושמיר"},
-  {id:"latke-cheese",name:"לביבות גבינה",d:"רכות, עם ריבה או סילאן"}]},
- {cat:"סופגניות",items:[
-  {id:"sf-jam",name:"סופגניית ריבה",d:"הקלאסית עם אבקת סוכר"},
-  {id:"sf-dulce",name:"סופגניית דולסה",d:"ריבת חלב וקצת מלח"},
-  {id:"sf-pist",name:"סופגניית פיסטוק",d:"קרם פיסטוק ופירורים"}]},
- {cat:"על השולחן",items:[
-  {id:"soup",name:"מרק עדשים כתומות",d:"חם ומחמם, עם לימון"},
-  {id:"pasta",name:"פסטה שמנת ופטריות",d:"מנה חלבית לחג"},
-  {id:"salad",name:"סלט ירוק גדול",d:"עלים, אגוזים ורימון"}]},
- {cat:"לשתות",items:[
-  {id:"wine",name:"יין חם",d:"עם קינמון ותפוזים"},
-  {id:"cider",name:"סיידר חם",d:"בלי אלכוהול"},
-  {id:"tea",name:"תה נענע",d:"או קפה, מה שבא"}]}
+ {cat:"מנות עיקריות",items:[
+  {id:"asado",name:"אסאדו",d:"בבישול ארוך, נמס בפה"},
+  {id:"pizza",name:"פיצה",d:"חמה, ישר מהתנור"}]},
+ {cat:"תוספות",items:[
+  {id:"potatoes",name:"תפוחי אדמה בתנור",d:"צלויים בעשבי תיבול"}]},
+ {cat:"קינוח",items:[
+  {id:"pancakes",name:"מיני פנקייקס של דומינוס",d:"הקינוח של החג"}]}
 ];
 const ALL=MENU.flatMap(c=>c.items),byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
 const $=id=>document.getElementById(id);
