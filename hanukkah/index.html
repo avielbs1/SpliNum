@@ -116,9 +116,10 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:24px 16px 40px
    <label for="notes">משהו שחשוב שנדע?</label>
    <textarea id="notes" placeholder="אלרגיות, צמחוני, בלי גלוטן, מגיעים מאוחר..."></textarea>
    <div class="go">
-    <button class="btn main" id="send" type="submit">שמרו את הבחירה שלי</button>
-    <a class="btn alt" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    <button class="btn alt" id="send" type="submit">שמרו את הבחירה שלי</button>
+    <a class="btn main" id="mail" href="mailto:chenkobi1994@gmail.com">שליחה במייל</a>
    </div>
+   <p class="pickline" style="margin-top:10px">אם המייל לא נפתח, שלחו את הבחירה ל־<strong dir="ltr">chenkobi1994@gmail.com</strong></p>
    <p class="msg" id="msg" role="status"></p>
   </form>
  </div>
@@ -207,8 +208,8 @@ function summary(){
  const t=listText(picks);
  $("pickline").innerHTML=t?`בחרתם: <strong>${esc(t)}</strong>`:"עוד לא בחרתם כלום.";
  const name=$("name").value.trim(),notes=$("notes").value.trim();
- const txt=`היי! ${name?"זה "+name+". ":""}לחנוכה בא לנו: ${t||"עוד לא בחרנו"}${notes?"\nהערות: "+notes:""} 🕎`;
- $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
+ const body=`שם: ${name||"-"}\nמה בחרנו: ${t||"עוד לא בחרנו"}${notes?"\nהערות: "+notes:""}\n\nחג שמח 🕎`;
+ $("mail").href="mailto:chenkobi1994@gmail.com?subject="+encodeURIComponent("הבחירה לחנוכה"+(name?" – "+name:""))+"&body="+encodeURIComponent(body);
 }
 ["name","notes"].forEach(id=>$(id).addEventListener("input",()=>{try{localStorage.setItem(id,$(id).value)}catch(e){}summary()}));
 
@@ -218,13 +219,13 @@ $("form").addEventListener("submit",async e=>{
  const name=$("name").value.trim();
  if(!name){m.className="msg err";m.textContent="רק תכתבו איך קוראים לכם 🙂";$("name").focus();return}
  if(!Object.keys(picks).length){m.className="msg err";m.textContent="בחרו לפחות מנה אחת מהתפריט.";return}
- if(!db||!uid||!canWrite){m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה בוואטסאפ, בכפתור שליד.";return}
+ if(!db||!uid||!canWrite){m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה במייל, בכפתור שליד.";return}
  $("send").disabled=true;m.textContent="שומר...";
  try{await db.doc("orders/"+uid).set({name,notes:$("notes").value.trim(),items:{...picks},at:Date.now()});
   m.className="msg ok";m.textContent="נשמר! מחכים לכם 🕎 אפשר לחזור ולשנות מתי שרוצים.";$("send").textContent="עדכון הבחירה";
  }catch(err){
   if(err&&err.code==="invalid_argument"){canWrite=false;$("send").hidden=true}
-  m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה בוואטסאפ.";
+  m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה במייל.";
  }finally{$("send").disabled=false}
 });
 
