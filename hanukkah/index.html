@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדלקת נרות אצלנו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* VOICE: warm, playful family invite — short Hebrew lines, a wink, no fuss.
+   IDEA: a hanukkiah on the windowsill; every dish a guest picks lights another candle.
+   PICTURE: big SVG hanukkiah in the blue band; shamash always lit, candles light with picks.
+   COLOUR and TYPE: royal blue field, white, flame orange/gold accent; Secular One titles + Assistant body.
+   LAYOUT: blue band (title, details, hanukkiah) → menu cards with steppers → one calm form → who's coming. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1640);--ink:light-dark(#0f1a3d,#eef2ff);--soft:light-dark(#5a6488,#a9b4dc);
+ --blue:light-dark(#1f4fd8,#16328f);--blue2:light-dark(#e9efff,#14245e);--line:light-dark(#d9e1fb,#26387a);
+ --card:light-dark(#ffffff,#101e52);--flame:#ff6a1f;--gold:#ffc23d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.hero p.lead{font-size:19px;opacity:.92;margin:12px 0 22px;max-width:30em}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:12px;align-items:baseline;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px}
+.facts b{flex:none;width:4.2em;font-weight:700;color:var(--gold)}
+.facts span{white-space:pre-line}
+.pic{position:relative;aspect-ratio:10/7;width:100%}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.count{text-align:center;font-weight:700;margin-top:6px;color:#fff;opacity:.95}
+.flame{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s,transform .35s}
+.flame.off{opacity:0;transform:scale(.2)}
+.flame.on{animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(2deg)}100%{transform:scale(1.03,.97) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.flame.on{animation:none}.flame{transition:none}}
+.edit{position:absolute;inset-block-start:14px;inset-inline-start:14px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.1;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 22px}
+.cat{margin-top:26px}
+.cat h3{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.dish{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.dish.sel{border-color:var(--flame);background:light-dark(#fff6f0,#1c2453)}
+.dish h4{margin:0;font-size:18px;font-weight:700}
+.dish p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.step{display:flex;align-items:center;gap:10px;margin-top:8px}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--blue2);color:var(--ink);font:700 22px/1 Assistant,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:20px}
+.step .add{width:auto;border-radius:999px;padding:0 18px;font-size:16px;background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.form{background:var(--blue2);border-radius:24px;padding:clamp(18px,3vw,32px);max-width:640px;margin:34px auto 0}
+.form label{display:block;font-weight:700;margin:14px 0 6px}
+.form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.form textarea{min-height:84px;resize:vertical}
+.pickline{margin:0;color:var(--soft)}
+.pickline strong{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:48px;border:0;border-radius:999px;padding:0 24px;font:700 17px Assistant,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--flame);color:#fff}
+.btn.main:disabled{opacity:.5;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.msg{margin:12px 0 0;font-weight:600;min-height:1.5em}
+.msg.ok{color:light-dark(#0b7a3b,#6ee7a2)}.msg.err{color:light-dark(#b42318,#ff9b8f)}
+.who{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.who article{border:2px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.who h4{margin:0 0 4px;font-size:18px}
+.who p{margin:0;color:var(--soft);font-size:15px}
+.tot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.tot li{background:var(--blue2);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.empty{color:var(--soft)}
+dialog{border:0;border-radius:22px;padding:24px;max-width:min(520px,92vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,40,.55)}
+dialog label{display:block;font-weight:700;margin:12px 0 6px}
+dialog input,dialog textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:24px 16px 40px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:2}.edit{position:static;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <button class="edit" id="editBtn" hidden>עריכת פרטים</button>
+   <h1>בואו להדליק איתנו נרות</h1>
+   <p class="lead" id="note">סופגניות, לביבות, אור וחברים טובים. רק תגידו לנו מה בא לכם לאכול — ואנחנו דואגים לכל השאר.</p>
+   <ul class="facts">
+    <li><b>מתי</b><span id="fWhen">התאריך יעודכן בקרוב</span></li>
+    <li><b>שעה</b><span id="fTime">נעדכן</span></li>
+    <li><b>איפה</b><span id="fWhere">אצלנו בבית</span></li>
+   </ul>
+  </div>
+  <div>
+   <div class="pic" aria-hidden="true"><svg id="menorah" viewBox="0 0 500 350"></svg></div>
+   <p class="count" id="count">כל מנה שתבחרו מדליקה עוד נר</p>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <h2>מה בא לכם לאכול?</h2>
+  <p class="sub">בחרו כמה שבא לכם, אפשר לשנות אחר כך.</p>
+  <div id="menu"></div>
+
+  <form class="form" id="form" novalidate>
+   <h3 style="font-size:24px">שולחים בחירה</h3>
+   <p class="pickline" id="pickline">עוד לא בחרתם כלום.</p>
+   <label for="name">איך קוראים לכם?</label>
+   <input id="name" autocomplete="name" placeholder="למשל: דני ומיכל">
+   <label for="notes">משהו שחשוב שנדע?</label>
+   <textarea id="notes" placeholder="אלרגיות, צמחוני, בלי גלוטן, מגיעים מאוחר..."></textarea>
+   <div class="go">
+    <button class="btn main" id="send" type="submit">שמרו את הבחירה שלי</button>
+    <a class="btn alt" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+   </div>
+   <p class="msg" id="msg" role="status"></p>
+  </form>
+ </div>
+</main>
+
+<section class="band" style="background:var(--blue2)">
+ <div class="wrap">
+  <h2>מי כבר בחר</h2>
+  <p class="sub" id="whoSub">הבחירות מתעדכנות כאן אוטומטית.</p>
+  <ul class="tot" id="tot"></ul>
+  <div class="who" id="who"><p class="empty">עוד אף אחד לא בחר. תהיו הראשונים!</p></div>
+ </div>
+</section>
+
+<footer>חג אורים שמח 🕎</footer>
+
+<dialog id="dlg">
+ <form method="dialog" id="dlgForm">
+  <h3 style="font-size:24px">פרטי הערב</h3>
+  <label for="dWhen">מתי</label><input id="dWhen" placeholder="מוצאי שבת, נר שני">
+  <label for="dTime">שעה</label><input id="dTime" placeholder="17:30">
+  <label for="dWhere">איפה</label><textarea id="dWhere" placeholder="כתובת, קומה, קוד לבניין"></textarea>
+  <label for="dNote">כמה מילים לאורחים</label><textarea id="dNote"></textarea>
+  <div class="go"><button class="btn main" value="save">שמירה</button><button class="btn alt" value="cancel" formnovalidate>ביטול</button></div>
+ </form>
+</dialog>
+
+<script>
+{
+const MENU=[
+ {cat:"לביבות",items:[
+  {id:"latke",name:"לביבות תפוחי אדמה",d:"קלאסיות ופריכות, עם שמנת חמוצה"},
+  {id:"latke-sweet",name:"לביבות בטטה",d:"מתקתקות, עם יוגורט ושמיר"},
+  {id:"latke-cheese",name:"לביבות גבינה",d:"רכות, עם ריבה או סילאן"}]},
+ {cat:"סופגניות",items:[
+  {id:"sf-jam",name:"סופגניית ריבה",d:"הקלאסית עם אבקת סוכר"},
+  {id:"sf-dulce",name:"סופגניית דולסה",d:"ריבת חלב וקצת מלח"},
+  {id:"sf-pist",name:"סופגניית פיסטוק",d:"קרם פיסטוק ופירורים"}]},
+ {cat:"על השולחן",items:[
+  {id:"soup",name:"מרק עדשים כתומות",d:"חם ומחמם, עם לימון"},
+  {id:"pasta",name:"פסטה שמנת ופטריות",d:"מנה חלבית לחג"},
+  {id:"salad",name:"סלט ירוק גדול",d:"עלים, אגוזים ורימון"}]},
+ {cat:"לשתות",items:[
+  {id:"wine",name:"יין חם",d:"עם קינמון ותפוזים"},
+  {id:"cider",name:"סיידר חם",d:"בלי אלכוהול"},
+  {id:"tea",name:"תה נענע",d:"או קפה, מה שבא"}]}
+];
+const ALL=MENU.flatMap(c=>c.items),byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let picks={};try{picks=JSON.parse(localStorage.getItem("picks")||"{}")||{}}catch(e){}
+try{$("name").value=localStorage.getItem("name")||"";$("notes").value=localStorage.getItem("notes")||""}catch(e){}
+let db=null,uid=null,canWrite=true,info={};
+
+/* hanukkiah */
+function drawMenorah(){
+ const s=$("menorah");let g="";
+ g+=`<defs><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d79a12"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fl" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#ff4d12"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe9a6"/></linearGradient></defs>`;
+ g+=`<ellipse cx="250" cy="336" rx="150" ry="10" fill="#000" opacity=".18"/>`;
+ g+=`<path d="M200 330h100l-14-26h-72z" fill="url(#gold)"/><rect x="242" y="170" width="16" height="140" rx="4" fill="url(#gold)"/>`;
+ const xs=[40,82,124,166,334,376,418,460];
+ xs.forEach(x=>{const r=Math.abs(250-x);g+=`<path d="M${x} 170 Q${x} ${170+r*.55} 250 ${180+r*.55}" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>`});
+ g+=`<rect x="22" y="160" width="456" height="14" rx="7" fill="url(#gold)"/><rect x="22" y="160" width="456" height="3" rx="1.5" fill="#fff3c4" opacity=".7"/>`;
+ const cand=(x,y,h,i,lit)=>`<circle cx="${x}" cy="${y-h-18}" r="34" fill="url(#glow)" class="flame ${lit?"on":"off"}" data-i="${i}g"/>
+  <rect x="${x-8}" y="${y-h}" width="16" height="${h}" rx="3" fill="#fff"/><rect x="${x-8}" y="${y-h}" width="5" height="${h}" rx="2" fill="#dfe6ff"/>
+  <line x1="${x}" y1="${y-h}" x2="${x}" y2="${y-h-6}" stroke="#333" stroke-width="2"/>
+  <path class="flame ${lit?"on":"off"}" data-i="${i}" d="M${x} ${y-h-38} C${x+11} ${y-h-22} ${x+9} ${y-h-6} ${x} ${y-h-6} C${x-9} ${y-h-6} ${x-11} ${y-h-22} ${x} ${y-h-38}z" fill="url(#fl)"/>`;
+ xs.forEach((x,i)=>{g+=`<rect x="${x-13}" y="148" width="26" height="14" rx="4" fill="url(#gold)"/>`+cand(x,150,52,i,false)});
+ g+=`<rect x="235" y="78" width="30" height="14" rx="4" fill="url(#gold)"/><rect x="243" y="90" width="14" height="72" fill="url(#gold)"/>`+cand(250,80,46,"s",true);
+ s.innerHTML=g;
+}
+function light(){
+ const n=Object.values(picks).reduce((a,b)=>a+b,0),lit=Math.min(8,n);
+ /* candles are lit right-to-left, the way they're added */
+ for(let i=0;i<8;i++){const on=(7-i)<lit;document.querySelectorAll(`[data-i="${i}"],[data-i="${i}g"]`).forEach(el=>{el.classList.toggle("on",on);el.classList.toggle("off",!on)})}
+ $("count").textContent=n===0?"כל מנה שתבחרו מדליקה עוד נר":n>=8?"כל הנרות דולקים — חג שמח!":`${n} מתוך 8 נרות דולקים`;
+}
+
+/* menu */
+function renderMenu(){
+ $("menu").innerHTML=MENU.map(c=>`<section class="cat"><h3>${c.cat}</h3><div class="grid">${c.items.map(it=>{const q=picks[it.id]||0;return `<div class="dish${q?" sel":""}" data-id="${it.id}">
+  <h4>${it.name}</h4><p>${it.d}</p><div class="step">${q?`<button type="button" data-a="-" aria-label="פחות ${it.name}">−</button><output>${q}</output><button type="button" data-a="+" aria-label="עוד ${it.name}" ${q>=9?"disabled":""}>+</button>`:`<button type="button" class="add" data-a="+">אני רוצה</button>`}</div></div>`}).join("")}</div></section>`).join("");
+}
+$("menu").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".dish").dataset.id;
+ const q=(picks[id]||0)+(b.dataset.a==="+"?1:-1);if(q<=0)delete picks[id];else picks[id]=Math.min(9,q);
+ try{localStorage.setItem("picks",JSON.stringify(picks))}catch(err){}
+ renderMenu();light();summary();
+ const again=document.querySelector(`.dish[data-id="${id}"] button[data-a="${b.dataset.a}"]`)||document.querySelector(`.dish[data-id="${id}"] button`);again&&again.focus();
+});
+const listText=p=>Object.entries(p||{}).filter(([id,q])=>byId[id]&&q>0).map(([id,q])=>`${byId[id].name}${q>1?" ×"+q:""}`).join(", ");
+function summary(){
+ const t=listText(picks);
+ $("pickline").innerHTML=t?`בחרתם: <strong>${esc(t)}</strong>`:"עוד לא בחרתם כלום.";
+ const name=$("name").value.trim(),notes=$("notes").value.trim();
+ const txt=`היי! ${name?"זה "+name+". ":""}לחנוכה בא לנו: ${t||"עוד לא בחרנו"}${notes?"\nהערות: "+notes:""} 🕎`;
+ $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
+}
+["name","notes"].forEach(id=>$(id).addEventListener("input",()=>{try{localStorage.setItem(id,$(id).value)}catch(e){}summary()}));
+
+/* save */
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();const m=$("msg");m.className="msg";
+ const name=$("name").value.trim();
+ if(!name){m.className="msg err";m.textContent="רק תכתבו איך קוראים לכם 🙂";$("name").focus();return}
+ if(!Object.keys(picks).length){m.className="msg err";m.textContent="בחרו לפחות מנה אחת מהתפריט.";return}
+ if(!db||!uid||!canWrite){m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה בוואטסאפ, בכפתור שליד.";return}
+ $("send").disabled=true;m.textContent="שומר...";
+ try{await db.doc("orders/"+uid).set({name,notes:$("notes").value.trim(),items:{...picks},at:Date.now()});
+  m.className="msg ok";m.textContent="נשמר! מחכים לכם 🕎 אפשר לחזור ולשנות מתי שרוצים.";$("send").textContent="עדכון הבחירה";
+ }catch(err){
+  if(err&&err.code==="invalid_argument"){canWrite=false;$("send").hidden=true}
+  m.className="msg err";m.textContent="לא הצלחנו לשמור כאן — שלחו לנו את הבחירה בוואטסאפ.";
+ }finally{$("send").disabled=false}
+});
+
+/* who */
+function renderWho(docs){
+ const list=docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.items).sort((a,b)=>(a.at||0)-(b.at||0));
+ if(!list.length){$("who").innerHTML=`<p class="empty">עוד אף אחד לא בחר. תהיו הראשונים!</p>`;$("tot").innerHTML="";return}
+ $("who").innerHTML=list.map(o=>`<article><h4>${esc(o.name||"אורח")}</h4><p>${esc(listText(o.items))}</p>${o.notes?`<p>הערה: ${esc(o.notes)}</p>`:""}</article>`).join("");
+ const sum={};list.forEach(o=>Object.entries(o.items).forEach(([id,q])=>{if(byId[id])sum[id]=(sum[id]||0)+(+q||0)}));
+ $("tot").innerHTML=Object.entries(sum).map(([id,q])=>`<li>${esc(byId[id].name)}: ${q}</li>`).join("");
+ $("whoSub").textContent=`${list.length===1?"בחירה אחת":list.length+" בחירות"} עד עכשיו. ביחד זה יוצא:`;
+}
+
+/* event details */
+function renderInfo(){
+ if(info.when)$("fWhen").textContent=info.when;
+ if(info.time)$("fTime").textContent=info.time;
+ if(info.where)$("fWhere").textContent=info.where;
+ if(info.note)$("note").textContent=info.note;
+}
+$("editBtn").addEventListener("click",()=>{$("dWhen").value=info.when||"";$("dTime").value=info.time||"";$("dWhere").value=info.where||"";$("dNote").value=info.note||$("note").textContent;$("dlg").showModal()});
+$("dlg").addEventListener("close",async()=>{
+ if($("dlg").returnValue!=="save"||!db)return;
+ const next={when:$("dWhen").value.trim(),time:$("dTime").value.trim(),where:$("dWhere").value.trim(),note:$("dNote").value.trim()};
+ info=next;renderInfo();
+ try{await db.doc("event/info").set(next)}catch(e){$("msg").className="msg err";$("msg").textContent="שמירת הפרטים נכשלה, נסו שוב."}
+});
+
+drawMenorah();renderMenu();light();summary();
+
+(async()=>{
+ const c=window.claude;if(!c||!c.use)return;
+ const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+ db=d;if(!db){canWrite=false;return}
+ if(u){try{uid=await u.id()}catch(e){}try{if(await u.isOwner())$("editBtn").hidden=false}catch(e){}
+  try{const w=await u.can("data.write");if(w===false)canWrite=false}catch(e){}}
+ if(!uid)canWrite=false;
+ if(!canWrite)$("send").hidden=true;
+ const t=setTimeout(()=>{$("whoSub").textContent="לא הצלחנו לטעון את הבחירות כרגע."},10000);
+ db.doc("event/info").onSnapshot(s=>{if(s.exists){info={...s.data()};renderInfo()}},()=>{});
+ db.collection("orders").onSnapshot(s=>{
+  if(!s.metadata.fromCache)clearTimeout(t);
+  renderWho(s.docs);
+  const mine=uid&&s.docs.find(x=>x.id===uid);
+  if(mine&&!Object.keys(picks).length){const o=mine.data();picks={...(o.items||{})};if(!$("name").value)$("name").value=o.name||"";if(!$("notes").value)$("notes").value=o.notes||"";renderMenu();light();summary();$("send").textContent="עדכון הבחירה"}
+ },()=>{clearTimeout(t);$("whoSub").textContent="לא הצלחנו לטעון את הבחירות כרגע."});
+})();
+}
+</script>
+</body>
+</html>
